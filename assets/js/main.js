@@ -67,6 +67,7 @@
           '<h3>生产与工具</h3>' +
           '<a class="mega-link" href="workbench.html"><strong>AI 短视频工作台</strong><small>剧本、角色、成片、配音、剪辑</small><i>↗</i></a>' +
           '<a class="mega-link" href="tools.html"><strong>AI 生产工具</strong><small>按创作阶段找到七类工具</small><i>↗</i></a>' +
+          '<a class="mega-link" href="directory.html"><strong>AI 工具导航</strong><small>常用 AI 工具与第三方模型入口</small><i>↗</i></a>' +
           '<a class="mega-link" href="academy.html"><strong>星火学院</strong><small>从课程、实训到作品交付</small><i>↗</i></a>' +
           '<a class="mega-link" href="distribution.html"><strong>矩阵分销</strong><small>内容切片、账号分发与收益回流</small><i>↗</i></a>' +
         '</div>' +
@@ -388,6 +389,58 @@
   }
 
   document.querySelectorAll("[data-carousel]").forEach(initCarousel);
+
+  /* ---------- AI 工具导航：站内搜索与分类计数 ---------- */
+  var dirSearchInput = document.getElementById("dir-search");
+  if (dirSearchInput) {
+    var dirGroups = Array.prototype.slice.call(document.querySelectorAll(".dir-group[data-dir-cat]"));
+    var dirTotalEl = document.querySelector("[data-dir-total]");
+    var dirEmptyEl = document.getElementById("dir-empty");
+    var dirCardsByCat = {};
+
+    dirGroups.forEach(function (group) {
+      var cat = group.getAttribute("data-dir-cat");
+      dirCardsByCat[cat] = Array.prototype.slice.call(group.querySelectorAll(".dir-card"));
+      dirCardsByCat[cat].forEach(function (card) {
+        card.setAttribute("data-dir-key", (card.textContent || "").toLowerCase());
+      });
+      var countEl = document.querySelector('[data-dir-count="' + cat + '"]');
+      if (countEl) {
+        countEl.textContent = String(dirCardsByCat[cat].length).padStart(2, "0");
+      }
+    });
+
+    function renderDirectory() {
+      var q = dirSearchInput.value.trim().toLowerCase();
+      var visibleTotal = 0;
+      dirGroups.forEach(function (group) {
+        var cat = group.getAttribute("data-dir-cat");
+        var shown = 0;
+        dirCardsByCat[cat].forEach(function (card) {
+          var hit = !q || card.getAttribute("data-dir-key").indexOf(q) !== -1;
+          card.classList.toggle("is-dir-hit", !hit);
+          if (hit) {
+            shown += 1;
+          }
+        });
+        var countEl = document.querySelector('[data-dir-count="' + cat + '"]');
+        if (countEl) {
+          countEl.textContent = String(shown).padStart(2, "0");
+        }
+        group.classList.toggle("is-hidden", shown === 0);
+        visibleTotal += shown;
+      });
+      if (dirTotalEl) {
+        dirTotalEl.textContent = String(visibleTotal).padStart(2, "0") + " TOOLS";
+      }
+      if (dirEmptyEl) {
+        dirEmptyEl.hidden = visibleTotal !== 0;
+      }
+    }
+
+    dirSearchInput.addEventListener("input", renderDirectory);
+    renderDirectory();
+  }
 
   /* ---------- 园区影像图集 ---------- */
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll("[data-park-lightbox]"));

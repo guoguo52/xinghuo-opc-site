@@ -1140,6 +1140,136 @@
   .pv-clip{min-width:64px}
 }
 
+/* ---------- 园区信息橱窗 ---------- */
+.info-windows{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.win-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:30px;flex-wrap:wrap;margin-bottom:44px;
+}
+.win-head .h2{margin-top:16px;max-width:12ch}
+.win-layout{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:14px;align-items:stretch;
+}
+.win-stage{
+  position:relative;display:block;overflow:hidden;min-height:440px;
+  border:1px solid var(--line-strong);border-radius:var(--media-r);
+  background:var(--dark);
+}
+.win-stage img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.25) brightness(.88);
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1),filter .5s ease;
+}
+.win-stage:hover img{transform:scale(1.03);filter:none}
+.win-stage-shade{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(11,6,16,.18),transparent 42%,rgba(11,6,16,.94)),
+    linear-gradient(135deg,rgba(94,86,204,.28),rgba(198,81,192,.12) 48%,transparent 75%);
+}
+.win-stage-meta{
+  position:absolute;left:24px;right:24px;bottom:24px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.win-kicker{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;
+  color:#F0C2F4;text-transform:uppercase;
+}
+.win-stage-meta b{
+  font-size:clamp(26px,2.8vw,42px);line-height:1.05;letter-spacing:-.025em;
+  color:var(--on-dark);font-weight:800;
+}
+.win-stage-cap{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;
+  color:rgba(247,240,249,.78);
+}
+.win-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+.win-item{
+  display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;
+  padding:18px 16px;border:0;border-bottom:1px solid var(--line);
+  background:transparent;text-align:left;cursor:pointer;
+  transition:background .3s ease;
+}
+.win-item:hover{background:var(--accent-soft)}
+.win-item.is-active{background:var(--bg-2)}
+.win-item-no{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.win-item.is-active .win-item-no{color:var(--accent)}
+.win-item-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.win-item-body small{
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;
+}
+.win-item-body b{font-size:17px;line-height:1.25;font-weight:750;letter-spacing:-.01em}
+.win-item-body i{font-style:normal;font-size:12px;line-height:1.55;color:var(--muted)}
+.win-item-arrow{font-family:var(--font-mono);color:var(--accent);font-size:14px;transition:transform .3s ease}
+.win-item:hover .win-item-arrow{transform:translate(3px,-3px)}
+@media (max-width:1024px){
+  .win-layout{grid-template-columns:1fr}
+  .win-stage{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:768px){
+  .win-head{align-items:flex-start}
+  .win-item{grid-template-columns:28px 1fr auto;padding:16px 10px}
+}
+
+/* ---------- 入驻企业与项目 ---------- */
+.ecosystem{background:var(--bg-1);border-top:1px solid var(--line)}
+.brand-wall{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-bottom:44px;
+}
+.brand-tile{
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:26px 24px;background:var(--bg);transition:background .3s ease;
+}
+.brand-tile:hover{background:var(--bg-2)}
+.brand-tile b{font-size:22px;font-weight:800;letter-spacing:.02em}
+.brand-tile span{
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;
+  color:var(--muted);text-transform:uppercase;
+}
+.brand-tile-more{background:var(--accent-soft)}
+.brand-tile-more a{display:flex;flex-direction:column;gap:6px}
+.brand-tile-more b{color:var(--accent)}
+.project-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.project-card{
+  position:relative;display:block;overflow:hidden;aspect-ratio:16/10;
+  border:1px solid var(--line);border-radius:var(--media-r);background:var(--dark);
+}
+.project-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.3) brightness(.78);
+  transition:transform 1s cubic-bezier(.22,1,.36,1),filter .5s ease;
+}
+.project-card:hover img{transform:scale(1.04);filter:none}
+.project-card::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,transparent 40%,rgba(11,6,16,.94)),
+    linear-gradient(135deg,rgba(94,86,204,.2),transparent 55%);
+}
+.project-meta{
+  position:absolute;left:16px;right:16px;bottom:16px;z-index:1;
+  display:flex;flex-direction:column;gap:6px;
+}
+.project-meta small{
+  font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;
+  color:#F0C2F4;text-transform:uppercase;
+}
+.project-meta b{font-size:19px;color:var(--on-dark);font-weight:800;letter-spacing:-.015em}
+.project-meta span{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.06em;
+  color:rgba(247,240,249,.76);
+}
+@media (max-width:1024px){
+  .brand-wall{grid-template-columns:repeat(2,1fr)}
+  .project-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .project-grid{grid-template-columns:1fr}
+}
+
 /* ---------- 资讯中心 ---------- */
 .sub-hero[data-art="insights"]{--art:url("../img/cases/case-06.jpg")}
 .sub-hero[data-art="opportunities"]{--art:url("../img/cases/case-05.jpg")}

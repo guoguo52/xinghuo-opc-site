@@ -390,6 +390,33 @@
 
   document.querySelectorAll("[data-carousel]").forEach(initCarousel);
 
+  /* ---------- 园区信息橱窗 ---------- */
+  var winStage = document.getElementById("win-stage");
+  if (winStage) {
+    var winItems = document.querySelectorAll(".win-item");
+    var stageImg = document.getElementById("win-stage-img");
+    var stageKicker = document.getElementById("win-stage-kicker");
+    var stageTitle = document.getElementById("win-stage-title");
+    var stageCap = document.getElementById("win-stage-cap");
+
+    winItems.forEach(function (item) {
+      item.addEventListener("click", function () {
+        winItems.forEach(function (entry) {
+          entry.classList.remove("is-active");
+          entry.setAttribute("aria-selected", "false");
+        });
+        item.classList.add("is-active");
+        item.setAttribute("aria-selected", "true");
+        stageImg.src = item.getAttribute("data-win-img");
+        stageImg.alt = item.getAttribute("data-win-alt") || "";
+        stageKicker.textContent = item.getAttribute("data-win-kicker") || "";
+        stageTitle.textContent = item.getAttribute("data-win-title") || "";
+        stageCap.textContent = item.getAttribute("data-win-cap") || "";
+        winStage.setAttribute("href", item.getAttribute("data-win-href") || "insights.html");
+      });
+    });
+  }
+
   /* ---------- AI 工具导航：站内搜索与分类计数 ---------- */
   var dirSearchInput = document.getElementById("dir-search");
   if (dirSearchInput) {

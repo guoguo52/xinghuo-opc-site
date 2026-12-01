@@ -653,9 +653,9 @@
   filter:none;transition:transform .9s cubic-bezier(.22,1,.36,1);
 }
 .portal-opc:hover .portal-opc-media img{transform:scale(1.025)}
-.portal-card:nth-child(2){background:#F3EAF6}
-.portal-card:nth-child(3){background:#EEE8F8}
-.portal-card:nth-child(6){background:#F3EAF6}
+.portal-card:nth-child(2){background:#F4F1EB}
+.portal-card:nth-child(3){background:#EFEBE4}
+.portal-card:nth-child(6){background:#F4F1EB}
 
 /* ---------- 首页 OPC 社区资讯 ---------- */
 .community-news{
@@ -1608,6 +1608,40 @@
   .portal-problems{grid-template-columns:1fr 1fr}
   .portal-problems span:nth-child(odd){border-right:1px solid var(--line)}
   .portal-problems span{border-bottom:1px solid var(--line)}
+}
+
+/* ---------- 通用图文带（补齐纯文字板块） ---------- */
+.media-band{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  border:1px solid var(--line);border-radius:var(--media-r);
+  overflow:hidden;background:var(--bg-1);
+  margin-top:clamp(36px,5vw,64px);
+}
+.media-band.rev{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.media-band-media{overflow:hidden;background:var(--bg-3)}
+.media-band-media img{
+  width:100%;height:100%;min-height:320px;object-fit:cover;display:block;
+  filter:none;transition:transform 1s cubic-bezier(.22,1,.36,1);
+}
+.media-band:hover .media-band-media img{transform:scale(1.03)}
+.media-band-copy{
+  padding:clamp(26px,3.4vw,52px);
+  display:flex;flex-direction:column;justify-content:center;gap:14px;
+}
+.media-band.rev .media-band-media{order:2}
+.media-band-copy h3{
+  font-size:clamp(24px,3vw,40px);line-height:1.08;
+  letter-spacing:-.03em;font-weight:800;
+}
+.media-band-copy p{color:var(--muted);font-size:14px;line-height:1.85;max-width:44ch}
+.media-band-foot{
+  margin-top:8px;font-family:var(--font-mono);font-size:9px;
+  letter-spacing:.16em;color:var(--muted);text-transform:uppercase;
+}
+@media (max-width:900px){
+  .media-band,.media-band.rev{grid-template-columns:1fr}
+  .media-band.rev .media-band-media{order:0}
+  .media-band-media img{min-height:0;aspect-ratio:16/9}
 }
 
 /* ---------- 工作台 · OEM 引擎窗口 ---------- */

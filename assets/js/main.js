@@ -719,4 +719,43 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ---------- 工作台 · OEM 引擎探测 ----------
+     用 no-cors 探测本地引擎 /health：能收到响应（即使 opaque）即视为在线。
+     127.0.0.1 属于浏览器豁免混合内容的回环地址，https 页面下也可探测。 */
+  var oemShell = document.querySelector("[data-oem-shell]");
+  if (oemShell) {
+    var oemUrl = oemShell.getAttribute("data-oem-url") || "http://127.0.0.1:8080";
+    var oemFrame = oemShell.querySelector("[data-oem-frame]");
+    var oemFallback = oemShell.querySelector("[data-oem-fallback]");
+    var oemLoading = oemShell.querySelector("[data-oem-loading]");
+    oemShell.querySelectorAll("[data-oem-open], .oem-actions a[href]").forEach(function (a) {
+      if (/^https?:/.test(a.getAttribute("href"))) a.setAttribute("href", oemUrl);
+    });
+
+    function probeEngine(url) {
+      return new Promise(function (resolve) {
+        var timer = setTimeout(function () { resolve(false); }, 3000);
+        try {
+          fetch(url.replace(/\/$/, "") + "/health", { mode: "no-cors", cache: "no-store" })
+            .then(function () { clearTimeout(timer); resolve(true); })
+            .catch(function () { clearTimeout(timer); resolve(false); });
+        } catch (e) {
+          clearTimeout(timer);
+          resolve(false);
+        }
+      });
+    }
+
+    probeEngine(oemUrl).then(function (online) {
+      if (!oemShell || !document.body.contains(oemShell)) return;
+      oemLoading.hidden = true;
+      if (online) {
+        oemFrame.addEventListener("load", function () { oemLoading.hidden = true; }, { once: true });
+        oemFrame.src = oemUrl + "/";
+      } else {
+        oemFallback.hidden = false;
+      }
+    });
+  }
 })();

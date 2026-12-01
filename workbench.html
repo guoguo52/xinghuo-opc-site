@@ -157,12 +157,59 @@
     </div>
   </section>
 
+  <!-- OEM 引擎 · 星火聚落 × 极光剧场 -->
+  <section class="section oem-studio" id="oem-studio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">OEM Engine / 星火聚落 × 极光剧场</span>
+        <h2 class="h2">AI 短剧工厂，<br>已经装进工作台。</h2>
+        <p class="lead">
+          把极光剧场整套生产引擎以 OEM 形式嵌入星火 AI 工作台：剧本创编、资产定妆、
+          多模型视频生成、配音字幕与成片交付，一张画布里走完。引擎在本机运行时，这里自动加载。
+        </p>
+      </div>
+
+      <div class="oem-frame-shell reveal" data-oem-shell data-oem-url="http://127.0.0.1:8080">
+        <div class="oem-frame-head">
+          <span class="oem-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="oem-label">星火聚落 · AI 短剧工厂（OEM · 极光剧场引擎）</span>
+          <a class="oem-open" data-oem-open href="http://127.0.0.1:8080" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        </div>
+        <div class="oem-stage" data-oem-stage>
+          <div class="oem-loading" data-oem-loading>
+            <i class="oem-spinner" aria-hidden="true"></i>
+            <span>正在连接本地生产引擎…</span>
+          </div>
+          <iframe class="oem-frame" data-oem-frame title="星火聚落 AI 短剧工厂"
+                  src="about:blank" loading="lazy"
+                  allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="oem-fallback" data-oem-fallback hidden>
+            <p class="oem-fallback-kicker">Engine Offline</p>
+            <h3>本地生产引擎未启动</h3>
+            <p>
+              星火 AI 短剧工厂由极光剧场引擎驱动。启动引擎后，本窗口会自动加载，
+              并保持星火 OEM 品牌与账号体系；对外发布时可替换为部署服务器地址。
+            </p>
+            <div class="oem-actions">
+              <a class="btn btn-primary" href="http://127.0.0.1:8080" target="_blank" rel="noopener"><span>打开引擎</span><span class="arr">↗</span></a>
+              <a class="btn btn-ghost" href="about.html#contact"><span>咨询 OEM 部署</span><span class="arr">→</span></a>
+            </div>
+            <p class="oem-note">
+              启动方式：运行极光剧场安装目录下的「一键启动.bat」，或在网站部署包目录执行 node server.js（默认端口 8080）。
+              服务器版部署与域名绑定见部署包内「部署说明.md」。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="cta-band reveal">
         <h2>开一张画布，把创意变成成片</h2>
         <p>进入 AI 短视频工作台，体验剧本、角色、成片、配音、出片的一站式生产流程。</p>
-        <a class="btn btn-primary" href="tools.html"><span>进入 AI 工作台</span><span class="arr">→</span></a>
+        <a class="btn btn-primary" href="#oem-studio"><span>进入 AI 短剧工厂</span><span class="arr">↓</span></a>
       </div>
     </div>
   </section>

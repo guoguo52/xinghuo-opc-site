@@ -152,6 +152,194 @@
     </div>
   </section>
 
+  <section class="section tool-preview" id="tool-preview">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Interface Preview</span>
+        <h2 class="h2">先看界面，<br>再开始使用。</h2>
+        <p class="lead">选择任意一个工具，预览它的操作界面与产出形态。点击「运行预览」体验一次模拟生成；所有结果均为界面示意，未接入真实推理。</p>
+      </div>
+
+      <div class="preview-shell reveal d1">
+        <div class="preview-tabs" role="tablist" aria-label="工具预览切换">
+          <button class="preview-tab on" type="button" role="tab" aria-selected="true" data-preview-tab="script"><span>01</span>AI 剧本与 IP 创编</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="storyboard"><span>02</span>分镜自动拆解</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="asset"><span>03</span>数字资产库</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="video"><span>04</span>多模型视频生成</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="voice"><span>05</span>AI 配音与字幕</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="edit"><span>06</span>智能剪辑与二创</button>
+          <button class="preview-tab" type="button" role="tab" aria-selected="false" data-preview-tab="canvas"><span>07</span>画布式工作台</button>
+        </div>
+
+        <div class="preview-stage">
+
+          <div class="preview-panel is-active" data-preview-panel="script" role="tabpanel">
+            <div class="pv-form">
+              <div class="pv-field">
+                <label>题材</label>
+                <div class="pv-input"><span class="ghost">短剧 / 品牌片 / 二创，输入一句话选题</span></div>
+              </div>
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">1 分钟</button>
+                <button class="pv-chip" type="button">3 分钟</button>
+                <button class="pv-chip" type="button">10 分钟</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 剧本骨架示意</span>
+              <div class="pv-script">
+                <p><b>钩子</b>女主在雨夜捡到一封没有署名的信，信里写着她的下一个决定。</p>
+                <p><b>转折</b>男主出现，拿走那封信，两人各说一半真相。</p>
+                <p><b>钩尾</b>信纸背面写着第三行字：这一切早就被计划好了。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="storyboard" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">16:9</button>
+                <button class="pv-chip" type="button">9:16</button>
+                <button class="pv-chip" type="button">6 镜</button>
+                <button class="pv-chip on" type="button">12 镜</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 分镜表示意</span>
+              <div class="sb-grid">
+                <div class="sb-cell"><i>01</i><b>全景</b><span>雨夜街道 · 女主入场</span></div>
+                <div class="sb-cell"><i>02</i><b>特写</b><span>信封上的无署名落款</span></div>
+                <div class="sb-cell"><i>03</i><b>中景</b><span>男主从暗处走近</span></div>
+                <div class="sb-cell"><i>04</i><b>过肩</b><span>两人对峙，各执一词</span></div>
+                <div class="sb-cell"><i>05</i><b>俯拍</b><span>信纸背面第三行字</span></div>
+                <div class="sb-cell"><i>06</i><b>特写</b><span>女主抬头 · 黑屏转场</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="asset" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-field">
+                <label>角色名称</label>
+                <div class="pv-input"><span class="ghost">贵妃 / A-01</span></div>
+              </div>
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">古装</button>
+                <button class="pv-chip" type="button">现代</button>
+                <button class="pv-chip" type="button">未来</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 角色资产卡示意</span>
+              <div class="pv-asset">
+                <div class="pv-asset-media"><img src="assets/img/gen-muse.jpg" alt="数字角色定妆示意图"></div>
+                <div class="pv-asset-info">
+                  <b>银色缪斯</b>
+                  <span>VOICE / A-04 · 女声</span>
+                  <span>跨集一致性 / 已绑定</span>
+                  <div class="pv-chips"><span class="pv-chip">IDENTITY LOCK</span><span class="pv-chip">OUTFIT 03</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="video" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-field">
+                <label>提示词</label>
+                <div class="pv-input"><span class="ghost">镜头极缓前推，人物转身，暖金光，纱幔前景虚化</span></div>
+              </div>
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">Seedance</button>
+                <button class="pv-chip" type="button">可灵</button>
+                <button class="pv-chip" type="button">4s</button>
+                <button class="pv-chip on" type="button">8s</button>
+                <button class="pv-chip" type="button">720p</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 成片帧示意</span>
+              <div class="pv-video-stage">
+                <img src="assets/img/gen-workbench.jpg" alt="视频生成成片帧示意图">
+                <span class="pv-video-tag">SCENE 01 / 示意输出</span>
+                <div class="pv-video-bar"><i></i><span>08s · 720p · MULTI MODEL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="voice" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-field">
+                <label>台词</label>
+                <div class="pv-input"><span class="ghost">把火种，做成品牌。</span></div>
+              </div>
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">中文</button>
+                <button class="pv-chip" type="button">英文</button>
+                <button class="pv-chip" type="button">女声</button>
+                <button class="pv-chip on" type="button">男声</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 音轨与字幕示意</span>
+              <div class="pv-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="pv-sub">把火种，做成品牌。 / 00:03 – 00:06</p>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="edit" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-chips">
+                <button class="pv-chip on" type="button">切片</button>
+                <button class="pv-chip" type="button">去重</button>
+                <button class="pv-chip" type="button">调色</button>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 时间线示意</span>
+              <div class="pv-tl">
+                <div class="pv-clip"><b>A</b>原片</div>
+                <span class="pv-cut">CUT</span>
+                <div class="pv-clip"><b>01</b>切片</div>
+                <span class="pv-cut">CUT</span>
+                <div class="pv-clip"><b>02</b>切片</div>
+                <div class="pv-clip on"><b>03</b>切片</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="canvas" role="tabpanel" hidden>
+            <div class="pv-form">
+              <div class="pv-field">
+                <label>项目</label>
+                <div class="pv-input"><span class="ghost">雨夜来信 · 第一集</span></div>
+              </div>
+              <button class="btn btn-primary btn-sm pv-run" type="button" data-preview-run><span>运行预览</span><span class="arr">→</span></button>
+            </div>
+            <div class="pv-out">
+              <span class="pv-out-label">OUTPUT / 画布流水线示意</span>
+              <div class="pv-chain">
+                <div class="pv-node">剧本</div><span class="pv-link">→</span>
+                <div class="pv-node">角色</div><span class="pv-link">→</span>
+                <div class="pv-node">成片</div><span class="pv-link">→</span>
+                <div class="pv-node">配音</div><span class="pv-link">→</span>
+                <div class="pv-node on">出片</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="mock-note reveal d1"><i></i>预览界面为前端示意，控件可点击、产出为示例文案与图片；正式接入推理后替换为真实结果。</p>
+    </div>
+  </section>
+
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="cta-band reveal">

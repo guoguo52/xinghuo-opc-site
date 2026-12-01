@@ -442,6 +442,76 @@
     renderDirectory();
   }
 
+  /* ---------- 工具预览界面 ---------- */
+  var previewTabs = document.querySelectorAll("[data-preview-tab]");
+  if (previewTabs.length) {
+    var previewPanels = document.querySelectorAll("[data-preview-panel]");
+
+    previewPanels.forEach(function (panel) {
+      var out = panel.querySelector(".pv-out");
+      if (out) {
+        var status = document.createElement("div");
+        status.className = "pv-status";
+        status.setAttribute("aria-hidden", "true");
+        status.innerHTML = "<i></i><span>GENERATING / 模拟生成中</span>";
+        panel.insertBefore(status, out);
+      }
+    });
+
+    function selectPreview(key) {
+      previewTabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-preview-tab") === key;
+        tab.classList.toggle("on", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      previewPanels.forEach(function (panel) {
+        var on = panel.getAttribute("data-preview-panel") === key;
+        panel.classList.toggle("is-active", on);
+        panel.hidden = !on;
+      });
+    }
+
+    previewTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        selectPreview(tab.getAttribute("data-preview-tab"));
+      });
+    });
+
+    document.querySelectorAll("[data-preview-run]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var panel = btn.closest("[data-preview-panel]");
+        if (!panel || panel.classList.contains("is-running")) {
+          return;
+        }
+        panel.classList.remove("is-done");
+        if (reduced) {
+          panel.classList.add("is-done");
+          return;
+        }
+        panel.classList.add("is-running");
+        setTimeout(function () {
+          panel.classList.remove("is-running");
+          panel.classList.add("is-done");
+        }, 1100);
+      });
+    });
+
+    document.querySelectorAll(".preview-stage .pv-chips").forEach(function (group) {
+      group.addEventListener("click", function (event) {
+        var chip = event.target.closest(".pv-chip");
+        if (!chip) {
+          return;
+        }
+        group.querySelectorAll(".pv-chip").forEach(function (item) {
+          item.classList.remove("on");
+        });
+        chip.classList.add("on");
+      });
+    });
+
+    selectPreview(previewTabs[0].getAttribute("data-preview-tab"));
+  }
+
   /* ---------- 园区影像图集 ---------- */
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll("[data-park-lightbox]"));
   var galleryDialog = document.getElementById("park-lightbox");

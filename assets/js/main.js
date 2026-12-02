@@ -709,7 +709,7 @@
       var msg = document.getElementById("form-msg");
       if (msg) {
         msg.classList.add("show");
-        msg.textContent = "提交成功。当前为页面雏形，表单尚未接入后端，您的需求信息暂未发送。";
+        msg.textContent = "感谢填写。当前站点尚未接入表单后端，请通过园区服务入口与我们联系，完成正式提交。";
       }
       contactForm.reset();
     });
@@ -719,6 +719,109 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ---------- 大模型终点站 ---------- */
+  var modelRoot = document.getElementById("model-terminal");
+  var modelData = window.MODEL_TERMINAL_DATA;
+  if (modelRoot && modelData) {
+    var state = { cat: "all", q: "" };
+    var vendorGrid = document.getElementById("vendor-grid");
+    var vendorCount = document.getElementById("vendor-count");
+    var vendorEmpty = document.getElementById("vendor-empty");
+    var officialGrid = document.getElementById("official-grid");
+    var officialCount = document.getElementById("official-count");
+    var officialEmpty = document.getElementById("official-empty");
+    var thirdGrid = document.getElementById("third-grid");
+    var thirdCount = document.getElementById("third-count");
+    var thirdEmpty = document.getElementById("third-empty");
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function iconFor(name, domain) {
+      var icons = window.MODEL_ICONS || {};
+      return icons[name] || (domain ? icons[domain] : "") || "";
+    }
+
+    function iconTile(name, domain) {
+      var icon = iconFor(name, domain);
+      return icon
+        ? '<span class="icon-tile"><img class="model-icon" src="' + esc(icon) + '" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="icon-tile fallback">' + esc(name.slice(0, 2)) + '</span>';
+    }
+
+    function renderVendors() {
+      var q = state.q;
+      var list = modelData.vendors.filter(function (v) {
+        var hitCat = state.cat === "all" || v.cat === state.cat;
+        var hitQ = !q || (v.name + " " + v.tag).toLowerCase().indexOf(q) > -1;
+        return hitCat && hitQ;
+      });
+      vendorGrid.innerHTML = list.map(function (v) {
+        var domain = (modelData.vendorSites || {})[v.name] || "";
+        var body = iconTile(v.name, domain) +
+          '<span class="model-body"><b>' + esc(v.name) + '</b><span class="vc-count">' +
+          v.count + ' 个模型 · ' + esc(v.tag) + '</span></span>';
+        return domain
+          ? '<a class="vendor-card" data-cat="' + v.cat + '" href="https://' + esc(domain) + '" target="_blank" rel="noopener">' + body + '</a>'
+          : '<div class="vendor-card" data-cat="' + v.cat + '">' + body + '</div>';
+      }).join("");
+      vendorCount.textContent = list.length + " / " + modelData.vendors.length;
+      vendorEmpty.hidden = list.length > 0;
+    }
+
+    function renderApis(list, grid, countEl, emptyEl) {
+      var q = state.q;
+      var filtered = list.filter(function (a) {
+        return !q || (a.name + " " + a.domain).toLowerCase().indexOf(q) > -1;
+      });
+      grid.innerHTML = filtered.map(function (a) {
+        var url = a.url || (a.domain && a.domain.indexOf(".") > -1 ? "https://" + a.domain : null);
+        var body = iconTile(a.name, a.domain) + '<span class="model-body"><b>' + esc(a.name) +
+          '</b><span>' + esc(a.domain) + '</span></span>';
+        return url
+          ? '<a class="api-card" href="' + esc(url) + '" target="_blank" rel="noopener">' + body + '</a>'
+          : '<div class="api-card">' + body + '</div>';
+      }).join("");
+      countEl.textContent = filtered.length + " / " + list.length;
+      emptyEl.hidden = filtered.length > 0;
+    }
+
+    function renderAll() {
+      renderVendors();
+      renderApis(modelData.official, officialGrid, officialCount, officialEmpty);
+      renderApis(modelData.third, thirdGrid, thirdCount, thirdEmpty);
+    }
+
+    var totalModels = modelData.vendors.reduce(function (sum, v) { return sum + v.count; }, 0);
+    document.getElementById("stat-vendors").textContent = modelData.vendors.length;
+    document.getElementById("stat-models").textContent = totalModels;
+    document.getElementById("stat-official").textContent = modelData.official.length;
+    document.getElementById("stat-third").textContent = modelData.third.length;
+
+    var searchInput = document.getElementById("model-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.q = this.value.trim().toLowerCase();
+        renderAll();
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".mt-filters button"), function (btn) {
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(document.querySelectorAll(".mt-filters button"), function (b) {
+          b.classList.remove("on");
+        });
+        this.classList.add("on");
+        state.cat = this.getAttribute("data-cat");
+        renderVendors();
+      });
+    });
+
+    renderAll();
+  }
 
   /* ---------- 工作台 · OEM 引擎探测 ----------
      用 no-cors 探测本地引擎 /health：能收到响应（即使 opaque）即视为在线。

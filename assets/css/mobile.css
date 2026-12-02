@@ -79,6 +79,27 @@ img{display:block;max-width:100%}
 .m-news i{font-style:normal;font-size:11px;color:var(--m-accent)}
 .m-news .tag{display:inline-block;font-size:8px;color:var(--m-accent);border:1px solid rgba(133,83,199,.3);border-radius:100px;padding:1px 6px;margin-right:5px;vertical-align:1px}
 
+/* 园区现场：滚动吸附媒体轨（MotionSites media-card-carousel 语法改编） */
+.m-rail-count{font-size:9px;color:var(--m-muted);font-variant-numeric:tabular-nums}
+.m-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:78%;
+  gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;padding:2px 2px 8px;
+  scrollbar-width:none;
+}
+.m-rail::-webkit-scrollbar{display:none}
+.m-rail-card{
+  scroll-snap-align:center;border-radius:14px;overflow:hidden;
+  background:var(--m-card);border:1px solid var(--m-line);
+  opacity:.62;transform:scale(.985);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.m-rail-card.is-focus{opacity:1;transform:none}
+.m-rail-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.m-rail-card .cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 11px 11px;font-size:12px}
+.m-rail-card .cap small{font-size:9px;color:var(--m-muted)}
+.m-rail-card .cap b{font-size:12px;font-weight:600}
+
 .m-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .m-quick button{
   border:1px solid var(--m-line);background:var(--m-card);border-radius:12px;

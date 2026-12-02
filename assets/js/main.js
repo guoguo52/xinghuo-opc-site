@@ -845,6 +845,59 @@
     });
   }
 
+  /* ---------- 阅读进度与回到顶部 ---------- */
+  var scrollProgress = document.createElement("div");
+  scrollProgress.className = "scroll-progress";
+  document.body.appendChild(scrollProgress);
+  var backTop = document.createElement("button");
+  backTop.type = "button";
+  backTop.className = "back-top";
+  backTop.setAttribute("aria-label", "回到顶部");
+  backTop.textContent = "↑";
+  document.body.appendChild(backTop);
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  var scrollTicking = false;
+  function updateScrollUI() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    backTop.classList.toggle("show", window.scrollY > 600);
+    scrollTicking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  /* ---------- 合作方光标微互动 ---------- */
+  var partnerGrid = document.querySelector(".partner-grid");
+  if (partnerGrid && window.matchMedia("(hover: hover)").matches && !reduced) {
+    var lastChip = 0;
+    partnerGrid.addEventListener("mousemove", function (e) {
+      var cell = e.target.closest(".partner-cell");
+      if (!cell) return;
+      var now = Date.now();
+      if (now - lastChip < 90) return;
+      lastChip = now;
+      var label = cell.querySelector("b");
+      var chip = document.createElement("span");
+      chip.className = "partner-cursor-chip";
+      chip.textContent = label ? label.textContent.trim().slice(0, 1) : "·";
+      chip.style.left = e.clientX + "px";
+      chip.style.top = e.clientY + "px";
+      chip.style.setProperty("--r", (Math.random() * 16 - 8).toFixed(1) + "deg");
+      document.body.appendChild(chip);
+      setTimeout(function () { chip.classList.add("fade"); }, 30);
+      setTimeout(function () { chip.remove(); }, 900);
+    });
+  }
+
   /* ---------- 工作台 · OEM 引擎探测 ----------
      用 no-cors 探测本地引擎 /health：能收到响应（即使 opaque）即视为在线。
      127.0.0.1 属于浏览器豁免混合内容的回环地址，https 页面下也可探测。 */
@@ -872,15 +925,30 @@
       });
     }
 
-    probeEngine(oemUrl).then(function (online) {
-      if (!oemShell || !document.body.contains(oemShell)) return;
-      oemLoading.hidden = true;
-      if (online) {
-        oemFrame.addEventListener("load", function () { oemLoading.hidden = true; }, { once: true });
-        oemFrame.src = oemUrl + "/";
-      } else {
-        oemFallback.hidden = false;
-      }
-    });
+    function connectOem() {
+      probeEngine(oemUrl).then(function (online) {
+        if (!oemShell || !document.body.contains(oemShell)) return;
+        oemLoading.hidden = true;
+        if (online) {
+          oemFrame.addEventListener("load", function () { oemLoading.hidden = true; }, { once: true });
+          oemFrame.src = oemUrl + "/";
+        } else {
+          oemFallback.hidden = false;
+        }
+      });
+    }
+
+    /* 只有滚动到工作台附近才探测本地引擎，避免一进页就发失败请求。 */
+    if (!("IntersectionObserver" in window)) {
+      connectOem();
+    } else {
+      var oemObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          oemObserver.disconnect();
+          connectOem();
+        }
+      }, { rootMargin: "240px 0px" });
+      oemObserver.observe(oemShell);
+    }
   }
 })();

@@ -234,3 +234,12 @@
   .cert-grid{grid-template-columns:1fr}
   .progress-box{grid-template-columns:1fr}
 }
+
+/* 法务文本页 */
+.legal-body{max-width:82ch;color:var(--ink-2);font-size:13.5px;line-height:1.95}
+.legal-body h2{font-size:20px;color:var(--ink);margin:30px 0 10px;letter-spacing:-.01em}
+.legal-body h2:first-child{margin-top:0}
+.legal-body p{margin:0 0 10px}
+.legal-body ul{margin:6px 0 12px;padding-left:20px}
+.legal-body li{margin:4px 0}
+.legal-body .legal-note{font-family:var(--font-mono);font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}

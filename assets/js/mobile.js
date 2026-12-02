@@ -168,6 +168,32 @@
       }).join("") : '<div class="item"><span>暂无课程</span></div>');
   }
 
+  function initRail() {
+    var rail = document.getElementById("m-rail");
+    var count = document.getElementById("m-rail-count");
+    if (!rail || !count) return;
+    var cards = Array.prototype.slice.call(rail.querySelectorAll(".m-rail-card"));
+    if (!cards.length) return;
+    var ticking = false;
+    function update() {
+      var center = rail.scrollLeft + rail.clientWidth / 2;
+      var best = 0;
+      var bestDist = Infinity;
+      cards.forEach(function (card, i) {
+        var cardCenter = card.offsetLeft + card.clientWidth / 2;
+        var dist = Math.abs(cardCenter - center);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      cards.forEach(function (card, i) { card.classList.toggle("is-focus", i === best); });
+      count.textContent = String(best + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+      ticking = false;
+    }
+    rail.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   function enroll(name) {
     SP.openForm({
       title: "报名：" + name,
@@ -195,6 +221,7 @@
     renderCourses();
     renderLearning();
     renderSummary();
+    initRail();
 
     var hash = (location.hash || "#home").slice(1);
     if (["home", "services", "orders", "academy", "me"].indexOf(hash) > -1) switchTab(hash);

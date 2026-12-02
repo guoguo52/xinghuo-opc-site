@@ -1,4 +1,4 @@
-/* OpenDesign 设计台：预览 / 尝试内嵌 / 领导演示 */
+/* OpenDesign 设计台：预览 / 尝试内嵌 / 全屏演示 */
 (function () {
   "use strict";
   var OPEN_URL = "https://apps.open-design.ai/explore#tokens";

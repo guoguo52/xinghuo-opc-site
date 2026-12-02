@@ -175,6 +175,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .main-nav a:hover::after,.main-nav a.active::after{transform:none}
 .main-nav a.active{color:var(--ink)}
 
+/* 更多菜单：核心导航之外的折叠入口 */
+.nav-more{position:relative;display:flex;align-items:center}
+.nav-more-trigger{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  border:0;background:transparent;cursor:pointer;padding:10px 0;
+  font-family:var(--font-ui);font-size:20px;font-weight:500;letter-spacing:.02em;
+  color:rgba(23,24,26,.6);transition:color .25s ease;
+}
+.nav-more-trigger::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav-more-trigger:hover,.nav-more.is-open .nav-more-trigger,
+.nav-more-trigger.is-current{color:var(--ink)}
+.nav-more-trigger:hover::after,.nav-more.is-open .nav-more-trigger::after,
+.nav-more-trigger.is-current::after{transform:none}
+.nav-more-panel{
+  position:absolute;right:0;top:calc(100% + 12px);z-index:150;
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;width:380px;
+  background:var(--line);border:1px solid var(--line-strong);
+  box-shadow:0 24px 60px rgba(0,0,0,.12);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);
+  transition:opacity .2s ease,transform .25s ease,visibility .2s;
+}
+.nav-more.is-open .nav-more-panel{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.nav-more-panel a{
+  background:var(--bg-1);padding:11px 14px;font-size:13px;
+  color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s;
+}
+.nav-more-panel a:hover,.nav-more-panel a.active{background:var(--bg-2);color:var(--ink)}
+.nav-more-panel a.active{font-weight:600}
+@media (max-width:767px){
+  .nav-more{display:none}
+}
+
 /* 首页功能切入窗口 */
 .nav-home-menu{position:relative;display:flex;align-items:center}
 .nav-home-trigger{

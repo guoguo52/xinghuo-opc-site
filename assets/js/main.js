@@ -141,14 +141,61 @@
     });
   }
 
+  /* ---------- 更多菜单 ---------- */
+  var navMore = document.querySelector(".nav-more");
+  if (navMore) {
+    var moreTrigger = navMore.querySelector(".nav-more-trigger");
+    var morePinned = false;
+    var moreCloseTimer = null;
+    function setMoreMenu(open) {
+      navMore.classList.toggle("is-open", open);
+      if (moreTrigger) moreTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) morePinned = false;
+    }
+    if (moreTrigger) {
+      moreTrigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (morePinned) {
+          morePinned = false;
+          setMoreMenu(false);
+        } else {
+          morePinned = true;
+          setMoreMenu(true);
+        }
+      });
+    }
+    navMore.addEventListener("pointerenter", function () {
+      if (moreCloseTimer) { clearTimeout(moreCloseTimer); moreCloseTimer = null; }
+      setMoreMenu(true);
+    });
+    navMore.addEventListener("pointerleave", function () {
+      if (morePinned) return;
+      moreCloseTimer = setTimeout(function () { setMoreMenu(false); }, 120);
+    });
+    navMore.addEventListener("focusin", function () { setMoreMenu(true); });
+    navMore.addEventListener("focusout", function (e) {
+      if (!navMore.contains(e.relatedTarget)) setMoreMenu(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (!navMore.contains(e.target)) setMoreMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMoreMenu(false);
+    });
+  }
+
   /* 移动端补齐资讯与项目协作入口 */
   if (mobileMenu) {
     var mobileAbout = mobileMenu.querySelector('a[href="about.html"]');
     if (mobileAbout) {
-      mobileAbout.insertAdjacentHTML(
-        "beforebegin",
-        '<a href="insights.html">资讯中心</a><a href="opportunities.html">项目协作广场</a>'
-      );
+      var extraLinks = "";
+      if (!mobileMenu.querySelector('a[href="insights.html"]')) {
+        extraLinks += '<a href="insights.html">资讯中心</a>';
+      }
+      if (!mobileMenu.querySelector('a[href="opportunities.html"]')) {
+        extraLinks += '<a href="opportunities.html">项目协作广场</a>';
+      }
+      if (extraLinks) mobileAbout.insertAdjacentHTML("beforebegin", extraLinks);
     }
   }
 

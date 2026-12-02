@@ -284,6 +284,7 @@
 @media (max-width:1400px){
   .main-nav{gap:24px}
   .main-nav a{font-size:18px}
+  .nav-more-trigger{font-size:18px}
   .main-nav a{white-space:nowrap}
 }
 @media (max-width:1280px){
@@ -2124,26 +2125,24 @@
 /* 桌面 / 平板：导航不折叠，按可用宽度缩小字号与间距 */
 @media (min-width:768px) and (max-width:1280px){
   .main-nav{
-    display:flex;gap:clamp(6px,0.9vw,14px);
+    display:flex;gap:clamp(10px,1vw,16px);
   }
   .main-nav a,
-  .nav-home-trigger{
-    font-size:clamp(12.5px,1.1vw,16px);padding:8px 0;white-space:nowrap;
+  .nav-home-trigger,
+  .nav-more-trigger{
+    font-size:clamp(13.5px,1.15vw,16px);padding:8px 0;white-space:nowrap;
   }
   .nav-home-menu{display:flex}
   .home-mega{display:grid}
   .nav-burger{display:none}
   .mobile-menu{display:none}
-  .nav-cta .btn{display:none}
+  .nav-cta .btn{display:flex;padding:8px 14px}
   .brand-logo{height:40px}
   .brand-word b{font-size:16px}
 }
-@media (min-width:1080px) and (max-width:1280px){
-  .nav-cta .btn{display:flex;padding:8px 14px}
-}
 @media (min-width:1050px) and (max-width:1280px){
-  .main-nav{gap:10px}
-  .main-nav a,.nav-home-trigger{font-size:14px}
+  .main-nav{gap:16px}
+  .main-nav a,.nav-home-trigger,.nav-more-trigger{font-size:16px}
 }
 @media (min-width:768px) and (max-width:900px){
   .brand-word small{display:none}

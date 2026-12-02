@@ -55,7 +55,7 @@
       '</button>' +
       '<div class="home-mega" id="home-mega-panel" aria-label="首页功能入口" aria-hidden="true">' +
         '<a class="home-mega-feature" href="index.html#portals">' +
-          '<div class="home-mega-feature-media"><img src="assets/img/cases/case-08.jpg" alt="液态星火概念人像"></div>' +
+          '<div class="home-mega-feature-media"><img src="assets/img/cases/case-08.webp" alt="液态星火概念人像"></div>' +
           '<div class="home-mega-feature-copy">' +
             '<span class="home-mega-kicker">ONE PLATFORM / EIGHT ENTRIES</span>' +
             '<h2>从灵感到项目合作</h2>' +

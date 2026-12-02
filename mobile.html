@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>星火聚落 · 良渚数字产业园 OPC 移动版</title>
+  <meta name="description" content="良渚数字产业园 OPC 公共服务平台移动版：园区资讯、政策服务、OPC 订单、AI 学院、企业与模型导航，可嵌入微信小程序 web-view。">
+  <meta name="theme-color" content="#F4F1EB">
+  <link rel="canonical" href="https://guoguo52.github.io/xinghuo-opc-site/mobile.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="星火聚落 · 良渚数字产业园 OPC 移动版">
+  <meta property="og:description" content="园区资讯、政策服务、OPC 订单、AI 学院、企业与模型导航，可嵌入微信小程序。">
+  <meta property="og:url" content="https://guoguo52.github.io/xinghuo-opc-site/mobile.html">
+  <meta property="og:image" content="https://guoguo52.github.io/xinghuo-opc-site/assets/img/about-park.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/platform.css">
+  <link rel="stylesheet" href="assets/css/mobile.css">
+</head>
+<body>
+<div class="m-app">
+  <header class="m-head">
+    <a class="m-brand" href="mobile.html">
+      <img src="assets/img/xinghuo-logo-mark.svg" alt="星火聚落">
+      <span><b>星火聚落</b><small>良渚数字产业园 · OPC 公共服务</small></span>
+    </a>
+    <span class="m-wx">微信小程序版</span>
+  </header>
+
+  <main class="m-main">
+    <!-- 首页 -->
+    <section class="m-tab is-active" data-tab="home">
+      <div class="m-hero">
+        <div class="m-hero-kicker">Liangzhu Digital Park · OPC</div>
+        <h1>园区的事，<br>在手机里办完。</h1>
+        <p>资讯、政策、订单、课程与企业合作，一个入口直达；面向园区企业与创作者。</p>
+        <div class="m-hero-stats">
+          <div><b>09</b><span>政务与产业服务</span></div>
+          <div><b>44</b><span>模型厂商</span></div>
+          <div><b>04</b><span>步订单闭环</span></div>
+        </div>
+        <button class="m-hero-cta" data-tab-target="services">进入政务服务 →</button>
+      </div>
+
+      <div class="m-sec">
+        <div class="m-sec-head"><h2>今日园区资讯</h2><button data-tab-target="home">全部</button></div>
+        <div class="m-news">
+          <a href="insights.html?filter=community#news-list"><time>12.02</time><b><span class="tag">公告</span>园区开放日预约开启：参观、作品导览与入驻咨询</b><i>↗</i></a>
+          <a href="insights.html?filter=community#news-list"><time>12.01</time><b><span class="tag">政策</span>青创政策申报窗口：算力补贴与创业支持一站代办</b><i>↗</i></a>
+          <a href="insights.html?filter=community#news-list"><time>11.28</time><b><span class="tag">合作</span>政企共建星火 OPC：青年创业服务进入园区</b><i>↗</i></a>
+          <a href="opportunities.html"><time>11.26</time><b><span class="tag">服务</span>园区商单对接池更新：12 家企业需求开放撮合</b><i>↗</i></a>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <div class="m-sec-head"><h2>园区服务</h2><button data-tab-target="services">全部服务 →</button></div>
+        <div class="m-quick">
+          <button data-service-jump="人才引进政策"><span class="i">RC</span>人才政策</button>
+          <button data-service-jump="大学生创业补贴"><span class="i">ST</span>创业补贴</button>
+          <button data-service-jump="浙里办打通"><span class="i">ZLB</span>浙里办</button>
+          <button data-service-jump="营业执照"><span class="i">BL</span>营业执照</button>
+          <button data-service-jump="亲情在线"><span class="i">QQ</span>亲情在线</button>
+          <button data-service-jump="发行渠道"><span class="i">CH</span>发行渠道</button>
+          <button data-service-jump="项目商单"><span class="i">PO</span>项目商单</button>
+          <button data-service-jump="人才评级"><span class="i">TR</span>人才评级</button>
+        </div>
+      </div>
+
+      <a class="m-link-card" href="models.html">
+        <span><b>大模型终点站</b><small>44 家厂商 · 638 个模型条目 · 图标直达</small></span><i>↗</i>
+      </a>
+      <a class="m-link-card" href="enterprises.html">
+        <span><b>园区企业与合作</b><small>企业品牌陈列 · 服务商 · 合作洽谈</small></span><i>↗</i>
+      </a>
+    </section>
+
+    <!-- 服务 -->
+    <section class="m-tab" data-tab="services">
+      <div class="m-page-title"><p>Park Services</p><h1>政务服务</h1><span>在线提交，编号可查，专人跟进。</span></div>
+      <div class="m-services" id="m-service-list"></div>
+      <div class="m-sec">
+        <div class="m-sec-head"><h2>进度查询</h2></div>
+        <div class="m-query"><input id="m-progress-id" placeholder="输入受理编号，如 ZX-2026-1128"><button class="m-btn primary" id="m-progress-query">查询</button></div>
+        <div class="m-result" id="m-progress-result"></div>
+      </div>
+    </section>
+
+    <!-- 订单 -->
+    <section class="m-tab" data-tab="orders">
+      <div class="m-page-title"><p>OPC Delivery</p><h1>订单中心</h1><span>需求、分派、验收、结算，一屏推进。</span></div>
+      <div class="m-order-stats" id="m-order-stats"></div>
+      <div class="m-filters" id="m-order-filters">
+        <button class="on" data-mfilter="all">全部</button>
+        <button data-mfilter="dispatching">待分派</button>
+        <button data-mfilter="in_progress">执行中</button>
+        <button data-mfilter="accepting">待验收</button>
+        <button data-mfilter="settling">待结算</button>
+        <button data-mfilter="settled">已完成</button>
+      </div>
+      <button class="m-btn primary" style="margin:8px 0 10px" data-mpublish>发布需求</button>
+      <div class="m-list" id="m-order-list"></div>
+    </section>
+
+    <!-- 学院 -->
+    <section class="m-tab" data-tab="academy">
+      <div class="m-page-title"><p>Spark Academy</p><h1>AI 学院</h1><span>课程、实战、考证与接单能力一起交付。</span></div>
+      <div class="m-sec-head"><h2>课程体系</h2></div>
+      <div class="m-list" id="m-course-list"></div>
+      <div class="m-sec-head" style="margin-top:18px"><h2>能力认证</h2></div>
+      <div class="m-list" id="m-cert-list"></div>
+      <div class="m-sec-head" style="margin-top:18px"><h2>我的学习</h2></div>
+      <div class="m-card" id="m-learning"></div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="m-tab" data-tab="me">
+      <div class="m-profile">
+        <b>园区访客</b>
+        <p>登录、企业认证与个人资料将在正式版开放。当前为本地演示账号，数据保存在本机浏览器。</p>
+      </div>
+      <div class="m-me-links">
+        <a href="admin.html"><span>运营后台</span><i>咨询 / 项目 / 订单 / 报名 ↗</i></a>
+        <a href="orders.html"><span>桌面版订单中心</span><i>↗</i></a>
+        <a href="services.html"><span>桌面版政务服务</span><i>↗</i></a>
+        <a href="index.html"><span>返回桌面官网</span><i>↗</i></a>
+      </div>
+      <div class="m-summary" id="m-summary"></div>
+    </section>
+  </main>
+
+  <nav class="m-tabbar" aria-label="底部导航">
+    <button class="on" data-tab-target="home">
+      <svg viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7V20h-17v-9.5Z"/><path d="M9.5 20v-6h5v6"/></svg>首页
+    </button>
+    <button data-tab-target="services">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 4v5.5M16 4v5.5M8 14h4M8 17h6"/></svg>服务
+    </button>
+    <button data-tab-target="orders">
+      <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>订单
+    </button>
+    <button data-tab-target="academy">
+      <svg viewBox="0 0 24 24"><path d="m3.5 9 8.5-4 8.5 4-8.5 4-8.5-4Z"/><path d="M7 11.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-3.5M20.5 9v4.5"/></svg>学院
+    </button>
+    <button data-tab-target="me">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.4-6 7.5-6s6.7 2 7.5 6"/></svg>我的
+    </button>
+  </nav>
+</div>
+
+<script src="assets/js/platform.js" defer></script>
+<script src="assets/js/mobile.js" defer></script>
+</body>
+</html>

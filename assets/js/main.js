@@ -833,6 +833,7 @@
       '<a href="orders.html">OPC 订单</a>' +
       '<a href="enterprises.html">企业与合作</a>' +
       '<a href="admin.html">运营后台</a>' +
+      '<a href="mobile.html">微信移动版</a>' +
       "</div>" +
       '<button type="button" class="service-dock-toggle" aria-expanded="false">服务台 +</button>';
     document.body.appendChild(dock);

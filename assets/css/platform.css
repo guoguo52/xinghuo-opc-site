@@ -243,3 +243,73 @@
 .legal-body ul{margin:6px 0 12px;padding-left:20px}
 .legal-body li{margin:4px 0}
 .legal-body .legal-note{font-family:var(--font-mono);font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+
+/* ---------- OpenDesign 设计台 ---------- */
+.design-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 0;border-bottom:1px solid var(--line-strong);margin-bottom:14px;
+}
+.design-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.design-tabs button{
+  border:1px solid var(--line-strong);background:transparent;border-radius:100px;
+  padding:7px 13px;font-size:11px;color:var(--ink-2);cursor:pointer;
+}
+.design-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.design-actions{display:flex;gap:8px;flex-wrap:wrap}
+.design-stage{
+  border:1px solid var(--line-strong);border-radius:var(--media-r);overflow:hidden;
+  background:#111;position:relative;
+}
+.design-preview{position:relative;background:#111}
+.design-preview img{width:100%;display:block}
+.design-preview-bar{
+  position:absolute;left:0;right:0;bottom:0;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));
+  color:rgba(247,245,241,.8);font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;
+}
+.design-embed[hidden]{display:none}
+.design-embed iframe{width:100%;height:min(78vh,820px);border:0;display:block;background:#111}
+.design-embed-note{
+  padding:10px 14px;background:#1B1A18;color:#B9B4AA;
+  font-family:var(--font-mono);font-size:9.5px;line-height:1.7;
+  border-top:1px solid #2E2C29;
+}
+.design-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.design-points .pf-card h3{font-size:16px}
+.design-points .pf-card p{font-size:12px}
+.design-demo{
+  position:fixed;inset:0;z-index:600;background:rgba(8,8,8,.96);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.design-demo.open{display:flex}
+.design-demo-inner{width:min(1280px,100%);display:flex;flex-direction:column;gap:14px}
+.design-demo-head{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#F7F5F1}
+.design-demo-head span{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:rgba(247,245,241,.55)}
+.design-demo-close{border:1px solid rgba(247,245,241,.3);background:transparent;color:#F7F5F1;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:17px}
+.design-demo img{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#111}
+.design-demo-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#F7F5F1}
+.design-demo-foot b{font-size:18px}
+.design-demo-foot p{font-size:11.5px;color:rgba(247,245,241,.58);margin-top:4px;max-width:60ch}
+.design-entry{
+  display:grid;grid-template-columns:minmax(200px,.7fr) 1fr auto;gap:18px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--media-r);overflow:hidden;background:var(--bg-1);
+  margin-bottom:26px;transition:transform .25s ease,border-color .25s ease;
+}
+.design-entry:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.design-entry img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.design-entry-copy{padding:16px 4px}
+.design-entry-kicker{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.design-entry b{display:block;font-size:20px;margin-top:4px;letter-spacing:-.02em}
+.design-entry p{font-size:12px;color:var(--muted);margin-top:5px}
+.design-entry-arrow{font-family:var(--font-mono);color:var(--accent);padding-right:20px}
+@media (max-width:900px){
+  .design-points{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .design-entry{grid-template-columns:1fr auto}
+  .design-entry img{grid-column:1/-1;height:180px}
+  .design-entry-copy{padding:0 16px 14px}
+  .design-entry-arrow{padding-right:16px}
+  .design-demo{padding:12px}
+}

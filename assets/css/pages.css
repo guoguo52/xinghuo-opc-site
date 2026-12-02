@@ -287,13 +287,6 @@
   .main-nav a{white-space:nowrap}
 }
 @media (max-width:1280px){
-  .main-nav{display:none}
-  .nav-burger{display:grid}
-  .mobile-menu{
-    display:block;transform:translateY(-8px);opacity:0;pointer-events:none;
-    transition:opacity .3s ease,transform .3s ease;
-  }
-  .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .hero-copy{padding-top:0}
   .hero-display{font-size:clamp(52px,8vw,88px);line-height:1}
@@ -1367,7 +1360,7 @@
 }
 .news-card-foot i{font-style:normal;font-size:14px;color:var(--accent)}
 
-/* ---------- 找事广场 ---------- */
+/* ---------- 项目协作广场 ---------- */
 .opportunity-intro{
   display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.55fr));
   gap:1px;border:1px solid var(--line);background:var(--line);margin-bottom:54px;
@@ -1504,6 +1497,69 @@
   .filter-count{width:100%;margin-left:0;padding-top:10px;border-top:1px solid var(--line)}
 }
 
+/* ---------- 首页 · 星火 OPC 重点主推 ---------- */
+.opc-spotlight{
+  position:relative;overflow:hidden;
+  background:var(--dark);color:var(--on-dark);
+  padding:clamp(52px,7vw,92px) 0;
+  border-bottom:1px solid rgba(247,245,241,.14);
+}
+.opc-spotlight::before{
+  content:"OPC";position:absolute;right:-2%;top:50%;
+  transform:translateY(-50%);pointer-events:none;
+  font-family:var(--font-display);font-size:clamp(180px,26vw,400px);
+  line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(247,245,241,.07);
+}
+.opc-spotlight-grid{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1;
+}
+.opc-kicker{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;
+  color:var(--accent-bright);text-transform:uppercase;
+}
+.opc-copy h2{
+  margin-top:14px;font-size:clamp(54px,7.4vw,108px);line-height:.95;
+  letter-spacing:-.05em;font-weight:800;
+}
+.opc-copy h2 em{font-style:normal;color:var(--accent-bright)}
+.opc-lede{
+  margin-top:18px;max-width:54ch;font-size:14px;line-height:1.85;
+  color:rgba(247,245,241,.66);
+}
+.opc-features{
+  list-style:none;margin:26px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid rgba(247,245,241,.18);
+}
+.opc-features li{
+  display:flex;align-items:baseline;gap:10px;padding:13px 0;
+  border-bottom:1px solid rgba(247,245,241,.14);
+  font-size:13.5px;color:rgba(247,245,241,.85);
+}
+.opc-features b{font-family:var(--font-mono);font-size:9px;font-weight:400;color:var(--gold-soft)}
+.opc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.opc-spotlight .btn-ghost{border-color:rgba(247,245,241,.32);color:var(--on-dark)}
+.opc-spotlight .btn-ghost::after{background:var(--on-dark)}
+.opc-spotlight .btn-ghost:hover{color:var(--dark);border-color:var(--on-dark)}
+.opc-media{
+  position:relative;border:1px solid rgba(247,245,241,.18);
+  border-radius:var(--media-r);overflow:hidden;background:#1d1b19;
+}
+.opc-media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.opc-media-label{
+  position:absolute;left:14px;bottom:12px;
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;
+  color:rgba(247,245,241,.8);background:rgba(10,10,10,.58);
+  padding:5px 8px;border-radius:100px;
+}
+@media (max-width:900px){
+  .opc-spotlight-grid{grid-template-columns:1fr;gap:28px}
+  .opc-media{order:2}
+  .opc-copy h2{font-size:clamp(52px,12vw,78px)}
+}
+
 /* ---------- 首页 · 封面资讯滚屏 ---------- */
 .news-cover{
   position:relative;
@@ -1519,6 +1575,7 @@
 .nc-title{font-size:clamp(26px,3vw,42px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:8px}
 .nc-sub{margin-top:6px;font-size:12.5px;color:var(--muted)}
 .nc-controls{display:flex;align-items:center;gap:10px}
+.nc-auto{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--accent)}
 .nc-count{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
 .nc-controls button{
   width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;
@@ -1584,7 +1641,6 @@
 .nc-dots{display:none;justify-content:center;gap:7px;margin-top:12px}
 .nc-dots button{width:7px;height:7px;border-radius:50%;border:0;background:var(--line-strong);padding:0;cursor:pointer}
 .nc-dots button.is-active{width:20px;border-radius:100px;background:var(--accent)}
-.news-cover + .park-board{padding-top:44px}
 
 @media (max-width:900px){
   .news-cover-stage{grid-template-columns:1fr}
@@ -1606,7 +1662,7 @@
 
 /* ---------- 首页 · 园区公共服务信息板（打开即见资讯） ---------- */
 .park-board{
-  padding:calc(var(--nav-h) + 18px) 0 44px;
+  padding:44px 0;
   background:var(--bg-1);
   border-bottom:1px solid var(--line);
 }
@@ -1694,7 +1750,7 @@
   .board-service-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:640px){
-  .park-board{padding:calc(var(--nav-h) + 12px) 0 34px}
+  .park-board{padding:34px 0}
   .board-head{flex-direction:column;align-items:flex-start;gap:8px}
   .board-title{font-size:30px;gap:10px}
   .board-news-list li{grid-template-columns:46px 44px 1fr;gap:10px}
@@ -2063,4 +2119,34 @@
   .oem-stage{height:auto;min-height:0}
   .oem-frame,.oem-loading,.oem-fallback{position:static}
   .oem-fallback{border:1px solid var(--line);border-radius:var(--media-r)}
+}
+
+/* 桌面 / 平板：导航不折叠，按可用宽度缩小字号与间距 */
+@media (min-width:768px) and (max-width:1280px){
+  .main-nav{
+    display:flex;gap:clamp(6px,0.9vw,14px);
+  }
+  .main-nav a,
+  .nav-home-trigger{
+    font-size:clamp(12.5px,1.1vw,16px);padding:8px 0;white-space:nowrap;
+  }
+  .nav-home-menu{display:flex}
+  .home-mega{display:grid}
+  .nav-burger{display:none}
+  .mobile-menu{display:none}
+  .nav-cta .btn{display:none}
+  .brand-logo{height:40px}
+  .brand-word b{font-size:16px}
+}
+@media (min-width:1080px) and (max-width:1280px){
+  .nav-cta .btn{display:flex;padding:8px 14px}
+}
+@media (min-width:1050px) and (max-width:1280px){
+  .main-nav{gap:10px}
+  .main-nav a,.nav-home-trigger{font-size:14px}
+}
+@media (min-width:768px) and (max-width:900px){
+  .brand-word small{display:none}
+  .brand-word{display:none}
+  .brand-logo{height:34px}
 }

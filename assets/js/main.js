@@ -76,7 +76,7 @@
           '<a class="mega-link" href="opc.html"><strong>星火 OPC</strong><small>社区、资源与产业孵化</small><i>↗</i></a>' +
           '<a class="mega-link" href="works.html"><strong>作品案例</strong><small>查看平台与创作者代表作品</small><i>↗</i></a>' +
           '<a class="mega-link" href="insights.html"><strong>资讯中心</strong><small>行业观察、方法教程与社区动态</small><i>↗</i></a>' +
-          '<a class="mega-link" href="opportunities.html"><strong>找事广场</strong><small>找项目、找服务、找创作伙伴</small><i>↗</i></a>' +
+          '<a class="mega-link" href="opportunities.html"><strong>项目协作广场</strong><small>找项目、找服务、找创作伙伴</small><i>↗</i></a>' +
         '</div>' +
       '</div>';
     homeLink.replaceWith(homeMenu);
@@ -141,13 +141,13 @@
     });
   }
 
-  /* 移动端补齐资讯与找事入口 */
+  /* 移动端补齐资讯与项目协作入口 */
   if (mobileMenu) {
     var mobileAbout = mobileMenu.querySelector('a[href="about.html"]');
     if (mobileAbout) {
       mobileAbout.insertAdjacentHTML(
         "beforebegin",
-        '<a href="insights.html">资讯中心</a><a href="opportunities.html">找事广场</a>'
+        '<a href="insights.html">资讯中心</a><a href="opportunities.html">项目协作广场</a>'
       );
     }
   }
@@ -653,7 +653,7 @@
     });
   }
 
-  /* ---------- 资讯 / 找事通用筛选 ---------- */
+  /* ---------- 资讯 / 项目协作通用筛选 ---------- */
   document.querySelectorAll("[data-filter-bar]").forEach(function (bar) {
     var filterRoot = bar.closest("[data-filter-scope]") || bar.parentElement;
     var filterItems = filterRoot.querySelectorAll("[data-filter-item]");
@@ -833,8 +833,7 @@
     var coverCount = coverSection.querySelector("[data-nc-count]");
     var coverIndex = 0;
     var coverTimer = null;
-    var coverPaused = false;
-    var COVER_DELAY = 6000;
+    var COVER_DELAY = 5000;
 
     function setCover(i) {
       var len = coverSlides.length;
@@ -854,36 +853,15 @@
       if (reduced) return;
       clearInterval(coverTimer);
       coverTimer = setInterval(function () {
-        if (!coverPaused) setCover(coverIndex + 1);
+        setCover(coverIndex + 1);
       }, COVER_DELAY);
     }
 
-    function pauseCover() {
-      coverPaused = true;
-      coverSection.classList.add("is-paused");
-    }
-    function resumeCover() {
-      coverPaused = false;
-      coverSection.classList.remove("is-paused");
-      startCoverTimer();
-      setCover(coverIndex);
-    }
-
-    var ncPrev = coverSection.querySelector("[data-nc-prev]");
-    var ncNext = coverSection.querySelector("[data-nc-next]");
-    if (ncPrev) ncPrev.addEventListener("click", function () { setCover(coverIndex - 1); startCoverTimer(); });
-    if (ncNext) ncNext.addEventListener("click", function () { setCover(coverIndex + 1); startCoverTimer(); });
     coverItems.concat(coverDots).forEach(function (btn) {
       btn.addEventListener("click", function () {
         setCover(parseInt(btn.getAttribute("data-nc-to"), 10) || 0);
         startCoverTimer();
       });
-    });
-    coverSection.addEventListener("pointerenter", pauseCover);
-    coverSection.addEventListener("pointerleave", resumeCover);
-    coverSection.addEventListener("focusin", pauseCover);
-    coverSection.addEventListener("focusout", function (e) {
-      if (!coverSection.contains(e.relatedTarget)) resumeCover();
     });
 
     var touchStartX = null;

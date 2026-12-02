@@ -119,6 +119,9 @@ img{display:block;max-width:100%}
 .m-link-card b{display:block;font-size:14px}
 .m-link-card small{display:block;margin-top:2px;font-size:10px;color:var(--m-muted)}
 .m-link-card i{font-style:normal;color:var(--m-accent)}
+.m-link-card--opc{background:var(--m-dark);color:var(--m-bg);border-color:var(--m-dark)}
+.m-link-card--opc small{color:rgba(247,245,241,.58)}
+.m-link-card--opc i{color:var(--m-bg)}
 
 /* ---------- 通用卡片 ---------- */
 .m-page-title{padding:4px 2px 12px;border-bottom:1px solid var(--m-line-strong);margin-bottom:12px}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运营后台 · 良渚数字产业园 OPC</title>
+  <meta name="description" content="园区运营后台演示：咨询对接、商业项目审核、订单分派验收结算与课程报名管理。">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="canonical" href="https://guoguo52.github.io/xinghuo-opc-site/admin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="良渚数字产业园 · OPC 公共服务平台">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="运营后台 · 良渚数字产业园 OPC">
+  <meta property="og:description" content="园区运营后台演示：咨询对接、商业项目审核、订单分派验收结算与课程报名管理。">
+  <meta property="og:url" content="https://guoguo52.github.io/xinghuo-opc-site/models.html">
+  <meta property="og:image" content="https://guoguo52.github.io/xinghuo-opc-site/assets/img/about-park.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="大模型终点站模型目录">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="运营后台 · 良渚数字产业园 OPC">
+  <meta name="twitter:description" content="园区运营后台演示：咨询对接、商业项目审核、订单分派验收结算与课程报名管理。">
+  <meta name="twitter:image" content="https://guoguo52.github.io/xinghuo-opc-site/assets/img/about-park.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/platform.css">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "运营后台 · 良渚数字产业园 OPC", "url": "https://guoguo52.github.io/xinghuo-opc-site/admin.html", "description": "园区运营后台演示：咨询对接、商业项目审核、订单分派验收结算与课程报名管理。", "isPartOf": {"@type": "WebSite", "name": "良渚数字产业园 OPC 公共服务平台", "url": "https://guoguo52.github.io/xinghuo-opc-site/"}}
+  </script>
+</head>
+<body data-page="admin">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img loading="lazy" decoding="async" class="brand-logo" src="assets/img/xinghuo-logo-mark.svg" alt="">
+      <span class="brand-word"><b>星火聚落</b><small>OPC ONLINE PLATFORM</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="workbench.html">AI 工作台</a>
+      <a href="academy.html">星火学院</a>
+      <a href="distribution.html">矩阵分销</a>
+      <a href="opc.html">星火 OPC</a>
+      <a href="directory.html">工具导航</a>
+      <a href="models.html">模型站</a>
+      <a href="works.html">作品案例</a>
+      <a href="about.html">关于我们</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="about.html#join"><span>立即入驻</span><span class="arr">→</span></a>
+      <button class="nav-burger" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">首页</a>
+  <a href="workbench.html">AI 工作台</a>
+  <a href="academy.html">星火学院</a>
+  <a href="distribution.html">矩阵分销</a>
+  <a href="opc.html">星火 OPC</a>
+  <a href="tools.html">AI 生产工具</a>
+  <a href="directory.html">AI 工具导航</a>
+  <a href="models.html">大模型终点站</a>
+  <a href="services.html">政务服务大厅</a>
+  <a href="orders.html">OPC 订单</a>
+  <a href="enterprises.html">企业与合作</a>
+  <a href="admin.html">运营后台</a>
+  <a href="works.html">作品案例</a>
+  <a href="about.html">关于我们</a>
+  <a class="btn btn-primary" href="about.html#join"><span>立即入驻</span><span class="arr">→</span></a>
+</div>
+
+<main id="main">
+  <section class="admin-hero">
+    <div class="wrap">
+      <p class="crumbs" style="color:rgba(247,245,241,.55)"><a href="index.html" style="color:rgba(247,245,241,.75)">首页</a> / <b>运营后台</b></p>
+      <p class="pf-kicker" style="color:var(--accent-bright)">Operations Console / 运营后台</p>
+      <h1>把咨询、项目、订单与课程<br>放进同一个工作台。</h1>
+      <p>演示后台免登录，数据保存在本地浏览器。可处理咨询、审核商业项目、分派订单、确认验收结算与课程报名。</p>
+      <div class="admin-stats" id="admin-stats"></div>
+    </div>
+  </section>
+  <div class="wrap admin-shell">
+    <nav class="admin-nav" aria-label="后台模块">
+      <button class="on" data-admin-tab="consult">咨询对接</button>
+      <button data-admin-tab="projects">项目审核</button>
+      <button data-admin-tab="orders">订单管理</button>
+      <button data-admin-tab="enrollments">课程报名</button>
+      <button data-reset-demo>重置演示数据</button>
+    </nav>
+    <div>
+      <section class="admin-panel on" id="admin-panel-consult">
+        <h2>咨询对接</h2>
+        <table class="pf-table"><thead><tr><th>编号</th><th>联系人</th><th>咨询主题</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody id="admin-consult-body"></tbody></table>
+      </section>
+      <section class="admin-panel" id="admin-panel-projects">
+        <h2>商业项目审核</h2>
+        <table class="pf-table"><thead><tr><th>编号</th><th>项目</th><th>预算</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody id="admin-project-body"></tbody></table>
+      </section>
+      <section class="admin-panel" id="admin-panel-orders">
+        <h2>OPC 订单管理</h2>
+        <table class="pf-table"><thead><tr><th>订单</th><th>项目</th><th>服务商</th><th>金额</th><th>状态</th><th>操作</th></tr></thead><tbody id="admin-order-body"></tbody></table>
+      </section>
+      <section class="admin-panel" id="admin-panel-enrollments">
+        <h2>课程报名</h2>
+        <table class="pf-table"><thead><tr><th>编号</th><th>课程</th><th>学员</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody id="admin-enroll-body"></tbody></table>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img loading="lazy" decoding="async" class="brand-logo" src="assets/img/xinghuo-logo-mark.svg" alt="">
+          <span class="brand-word"><b>星火聚落</b><small>OPC ONLINE PLATFORM</small></span>
+        </a>
+        <p>杭州余杭良渚数字产业园区 OPC 公共服务平台：园区资讯、政策申报、空间入驻、企业服务与人才实训，一站式解决园区企业与创作者的实际问题。</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="workbench.html">AI 短视频工作台</a>
+        <a href="academy.html">星火学院</a>
+        <a href="distribution.html">矩阵分销</a>
+        <a href="opc.html">星火 OPC</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="tools.html">AI 生产工具</a>
+        <a href="directory.html">AI 工具导航</a>
+        <a href="models.html">大模型终点站</a>
+  <a href="services.html">政务服务大厅</a>
+  <a href="orders.html">OPC 订单</a>
+  <a href="enterprises.html">企业与合作</a>
+  <a href="admin.html">运营后台</a>
+        <a href="works.html">作品案例</a>
+        <a href="insights.html">资讯中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="about.html">品牌故事</a>
+        <a href="about.html#business">业务矩阵</a>
+        <a href="about.html#partners">生态合作</a>
+        <a href="about.html#join">入驻申请</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="about.html#contact">商务合作</a>
+        <a href="about.html#contact">入驻咨询</a>
+        <a href="about.html#contact">资源对接</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 良渚数字产业园 OPC 公共服务平台 · 星火聚落运营</span>
+      <span>HANGZHOU · YUHANG · LIANGZHU</span>
+    </div>
+    <div class="footer-word" aria-hidden="true">SPARK / OPC</div>
+  </div>
+</footer>
+
+<script src="assets/js/platform.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

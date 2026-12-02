@@ -823,6 +823,27 @@
     renderAll();
   }
 
+  /* ---------- 全站服务台浮窗 ---------- */
+  if (!document.querySelector(".service-dock")) {
+    var dock = document.createElement("div");
+    dock.className = "service-dock";
+    dock.innerHTML =
+      '<div class="service-dock-links">' +
+      '<a href="services.html">政务服务</a>' +
+      '<a href="orders.html">OPC 订单</a>' +
+      '<a href="enterprises.html">企业与合作</a>' +
+      '<a href="admin.html">运营后台</a>' +
+      "</div>" +
+      '<button type="button" class="service-dock-toggle" aria-expanded="false">服务台 +</button>';
+    document.body.appendChild(dock);
+    var dockToggle = dock.querySelector(".service-dock-toggle");
+    dockToggle.addEventListener("click", function () {
+      var open = dock.classList.toggle("open");
+      dockToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      dockToggle.textContent = open ? "收起 ×" : "服务台 +";
+    });
+  }
+
   /* ---------- 工作台 · OEM 引擎探测 ----------
      用 no-cors 探测本地引擎 /health：能收到响应（即使 opaque）即视为在线。
      127.0.0.1 属于浏览器豁免混合内容的回环地址，https 页面下也可探测。 */

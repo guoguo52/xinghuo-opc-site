@@ -24,13 +24,14 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/platform.css">
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="apple-touch-icon" href="favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"星火聚落 OPC 公共服务平台","alternateName":"良渚数字产业园 OPC 公共服务平台","url":"https://guoguo52.github.io/xinghuo-opc-site/","logo":"https://guoguo52.github.io/xinghuo-opc-site/favicon.png","address":{"@type":"PostalAddress","addressRegion":"浙江省","addressLocality":"杭州市余杭区","addressCountry":"CN"},"description":"杭州余杭良渚数字产业园 OPC 公共服务平台，提供园区资讯、政策申报、空间入驻、企业服务与人才实训。"}
 </script>
 </head>
-<body>
+<body data-page="academy">
 
 <a class="skip-link" href="#main">跳到主要内容</a>
 
@@ -67,6 +68,10 @@
   <a href="tools.html">AI 生产工具</a>
   <a href="directory.html">AI 工具导航</a>
   <a href="models.html">大模型终点站</a>
+<a href="services.html">政务服务</a>
+<a href="orders.html">OPC 订单</a>
+<a href="enterprises.html">企业与合作</a>
+<a href="admin.html">运营后台</a>
   <a href="works.html">作品案例</a>
   <a href="about.html">关于我们</a>
   <a class="btn btn-primary" href="about.html#join"><span>立即入驻</span><span class="arr">→</span></a>
@@ -84,6 +89,42 @@
         <span>线上线下 / 联动教学</span>
         <span>培养目标 / 直接接单</span>
       </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="courses">
+    <div class="wrap">
+      <div class="pf-section-head">
+        <div><span class="pf-eyebrow">Course System / 课程体系</span><h2>课程不是目录，是能报名的交付界面。</h2></div>
+        <p>从免费入门到企业内训，每门课都有课时、班型、适合人群与报名入口；报名记录会同步到运营后台与“我的学习”。</p>
+      </div>
+      <div class="course-grid">
+        <article class="course-card"><div class="cc-top"><h3>AI 短视频入门</h3><span class="pf-badge ok">免费</span></div><p>从选题、脚本到成片，建立 AI 短视频的完整认知，适合零基础学员。</p><div class="course-meta"><span>4 课时</span><span>线上</span><span>入门</span></div><button class="pf-btn primary sm" data-course-enroll="AI 短视频入门">报名学习</button></article>
+        <article class="course-card"><div class="cc-top"><h3>AI 短剧实战营</h3><span class="pf-badge warn">¥1,980</span></div><p>以真实短剧项目驱动，完成剧本、角色、分镜、生成、配音与成片交付。</p><div class="course-meta"><span>24 课时</span><span>线上 + 线下</span><span>进阶</span></div><button class="pf-btn primary sm" data-course-enroll="AI 短剧实战营">报名学习</button></article>
+        <article class="course-card"><div class="cc-top"><h3>数字人商业视频</h3><span class="pf-badge warn">¥1,280</span></div><p>数字人形象、音色绑定、口型对齐与商业视频交付，面向品牌与园区客户。</p><div class="course-meta"><span>12 课时</span><span>线上</span><span>专项</span></div><button class="pf-btn primary sm" data-course-enroll="数字人商业视频">报名学习</button></article>
+        <article class="course-card"><div class="cc-top"><h3>品牌 TVC 导演课</h3><span class="pf-badge warn">¥3,980</span></div><p>从创意提案到镜头设计、现场执行与后期把控，适合有基础的创作团队。</p><div class="course-meta"><span>32 课时</span><span>线下实训</span><span>高阶</span></div><button class="pf-btn primary sm" data-course-enroll="品牌 TVC 导演课">报名学习</button></article>
+        <article class="course-card"><div class="cc-top"><h3>矩阵切片与分销</h3><span class="pf-badge warn">¥980</span></div><p>切片逻辑、账号矩阵、分发渠道与分佣结算，打通内容到收益的最后一公里。</p><div class="course-meta"><span>10 课时</span><span>线上</span><span>变现</span></div><button class="pf-btn primary sm" data-course-enroll="矩阵切片与分销">报名学习</button></article>
+        <article class="course-card"><div class="cc-top"><h3>企业 AI 内容内训</h3><span class="pf-badge info">定制</span></div><p>面向园区企业的团队内训，按业务场景定制课程与实战工作坊。</p><div class="course-meta"><span>按需定制</span><span>企业</span><span>团队</span></div><button class="pf-btn primary sm" data-course-enroll="企业 AI 内容内训">咨询定制</button></article>
+      </div>
+      <div class="my-learning">
+        <h3>我的学习与报名</h3>
+        <div id="my-learning-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="certification">
+    <div class="wrap">
+      <div class="pf-section-head">
+        <div><span class="pf-eyebrow">Certification / 能力认证</span><h2>三级认证，接单能力与证书一起交付。</h2></div>
+        <p>认证以作品和项目为核心，通过后可进入平台人才评级与 OPC 商单推荐池。报名考证统一进入课程报名管理。</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card"><span class="pf-badge">LEVEL 01</span><b>初级 · AI 短视频创作师</b><p>完成 1 支完整短视频作品 + 理论测试 60 分，掌握选题、脚本、生成与剪辑基础。</p><button class="pf-btn sm" data-cert-enroll="初级 AI 短视频创作师认证">报名考证</button></div>
+        <div class="cert-card"><span class="pf-badge">LEVEL 02</span><b>中级 · AI 短剧制作师</b><p>提交 3 支短剧作品或 1 个完整项目，覆盖角色一致性、分镜与成片交付。</p><button class="pf-btn sm" data-cert-enroll="中级 AI 短剧制作师认证">报名考证</button></div>
+        <div class="cert-card"><span class="pf-badge">LEVEL 03</span><b>高级 · AI 内容导演</b><p>主导 1 个商业项目并通过答辩，具备项目统筹、团队协作与客户交付能力。</p><button class="pf-btn sm" data-cert-enroll="高级 AI 内容导演认证">报名考证</button></div>
+      </div>
+      <p class="svc-note">认证报名为演示流程；正式证书由合作院校、行业协会或平台联合颁发，具体考核标准以当期招生简章为准。</p>
     </div>
   </section>
 
@@ -206,6 +247,10 @@
         <a href="tools.html">AI 生产工具</a>
         <a href="directory.html">AI 工具导航</a>
   <a href="models.html">大模型终点站</a>
+<a href="services.html">政务服务</a>
+<a href="orders.html">OPC 订单</a>
+<a href="enterprises.html">企业与合作</a>
+<a href="admin.html">运营后台</a>
         <a href="works.html">作品案例</a>
         <a href="workbench.html">数字资产库</a>
         <a href="distribution.html">切片工具</a>
@@ -231,6 +276,7 @@
   </div>
 </footer>
 
+<script src="assets/js/platform.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

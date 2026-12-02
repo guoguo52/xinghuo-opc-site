@@ -284,6 +284,16 @@
 @media (max-width:1400px){
   .main-nav{gap:24px}
   .main-nav a{font-size:18px}
+  .main-nav a{white-space:nowrap}
+}
+@media (max-width:1280px){
+  .main-nav{display:none}
+  .nav-burger{display:grid}
+  .mobile-menu{
+    display:block;transform:translateY(-8px);opacity:0;pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
 }
 @media (max-width:1200px){
   .hero-grid{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:32px}

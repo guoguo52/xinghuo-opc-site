@@ -823,6 +823,91 @@
     renderAll();
   }
 
+  /* ---------- 封面资讯滚屏 ---------- */
+  var newsCover = document.querySelector("[data-news-cover]");
+  if (newsCover) {
+    var coverSection = newsCover.closest(".news-cover");
+    var coverSlides = Array.prototype.slice.call(newsCover.querySelectorAll(".nc-slide"));
+    var coverItems = Array.prototype.slice.call(newsCover.querySelectorAll(".nc-item"));
+    var coverDots = Array.prototype.slice.call(coverSection.querySelectorAll(".nc-dots button"));
+    var coverCount = coverSection.querySelector("[data-nc-count]");
+    var coverIndex = 0;
+    var coverTimer = null;
+    var coverPaused = false;
+    var COVER_DELAY = 6000;
+
+    function setCover(i) {
+      var len = coverSlides.length;
+      coverIndex = (i + len) % len;
+      coverSlides.forEach(function (s, n) { s.classList.toggle("is-active", n === coverIndex); });
+      coverItems.forEach(function (s, n) { s.classList.toggle("is-active", n === coverIndex); });
+      coverDots.forEach(function (s, n) { s.classList.toggle("is-active", n === coverIndex); });
+      if (coverCount) {
+        coverCount.textContent = String(coverIndex + 1).padStart(2, "0") + " / " + String(len).padStart(2, "0");
+      }
+      coverSection.classList.remove("is-running");
+      void newsCover.offsetWidth;
+      coverSection.classList.add("is-running");
+    }
+
+    function startCoverTimer() {
+      if (reduced) return;
+      clearInterval(coverTimer);
+      coverTimer = setInterval(function () {
+        if (!coverPaused) setCover(coverIndex + 1);
+      }, COVER_DELAY);
+    }
+
+    function pauseCover() {
+      coverPaused = true;
+      coverSection.classList.add("is-paused");
+    }
+    function resumeCover() {
+      coverPaused = false;
+      coverSection.classList.remove("is-paused");
+      startCoverTimer();
+      setCover(coverIndex);
+    }
+
+    var ncPrev = coverSection.querySelector("[data-nc-prev]");
+    var ncNext = coverSection.querySelector("[data-nc-next]");
+    if (ncPrev) ncPrev.addEventListener("click", function () { setCover(coverIndex - 1); startCoverTimer(); });
+    if (ncNext) ncNext.addEventListener("click", function () { setCover(coverIndex + 1); startCoverTimer(); });
+    coverItems.concat(coverDots).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setCover(parseInt(btn.getAttribute("data-nc-to"), 10) || 0);
+        startCoverTimer();
+      });
+    });
+    coverSection.addEventListener("pointerenter", pauseCover);
+    coverSection.addEventListener("pointerleave", resumeCover);
+    coverSection.addEventListener("focusin", pauseCover);
+    coverSection.addEventListener("focusout", function (e) {
+      if (!coverSection.contains(e.relatedTarget)) resumeCover();
+    });
+
+    var touchStartX = null;
+    newsCover.addEventListener("touchstart", function (e) {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    newsCover.addEventListener("touchend", function (e) {
+      if (touchStartX === null) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        setCover(coverIndex + (dx < 0 ? 1 : -1));
+        startCoverTimer();
+      }
+      touchStartX = null;
+    }, { passive: true });
+    coverSection.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { setCover(coverIndex - 1); startCoverTimer(); }
+      if (e.key === "ArrowRight") { setCover(coverIndex + 1); startCoverTimer(); }
+    });
+
+    setCover(0);
+    startCoverTimer();
+  }
+
   /* ---------- 全站服务台浮窗 ---------- */
   if (!document.querySelector(".service-dock")) {
     var dock = document.createElement("div");

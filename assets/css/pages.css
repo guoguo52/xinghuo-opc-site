@@ -294,6 +294,11 @@
     transition:opacity .3s ease,transform .3s ease;
   }
   .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-copy{padding-top:0}
+  .hero-display{font-size:clamp(52px,8vw,88px);line-height:1}
+  .hero-visual{margin-top:0;min-height:0}
+  .hero-stage{aspect-ratio:16/9;width:100%}
 }
 @media (max-width:1200px){
   .hero-grid{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:32px}
@@ -1497,6 +1502,106 @@
   .opportunity-intro{grid-template-columns:1fr}
   .opportunity-guide{grid-template-columns:1fr}
   .filter-count{width:100%;margin-left:0;padding-top:10px;border-top:1px solid var(--line)}
+}
+
+/* ---------- 首页 · 封面资讯滚屏 ---------- */
+.news-cover{
+  position:relative;
+  padding:calc(var(--nav-h) + 26px) 0 42px;
+  background:var(--bg-1);
+  border-bottom:1px solid var(--line);
+}
+.news-cover-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.nc-kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.nc-title{font-size:clamp(26px,3vw,42px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:8px}
+.nc-sub{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.nc-controls{display:flex;align-items:center;gap:10px}
+.nc-count{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.nc-controls button{
+  width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;
+  background:var(--bg-2);color:var(--ink);cursor:pointer;font-size:13px;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.nc-controls button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.news-cover-stage{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.75fr);
+  border:1px solid var(--line-strong);border-radius:var(--media-r);
+  overflow:hidden;background:var(--ink);
+}
+.nc-slides{position:relative;min-height:520px}
+.nc-slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+.nc-slide.is-active{opacity:1;visibility:visible}
+.nc-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:none}
+.nc-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+  padding:clamp(22px,3vw,36px);color:#F7F5F1;
+  background:linear-gradient(180deg,transparent 32%,rgba(10,10,10,.2) 50%,rgba(10,10,10,.88));
+}
+.nc-tag{
+  align-self:flex-start;display:inline-flex;align-items:center;
+  padding:4px 9px;border-radius:100px;border:1px solid rgba(247,245,241,.3);
+  background:rgba(10,10,10,.28);font-family:var(--font-mono);
+  font-size:8.5px;letter-spacing:.1em;
+}
+.nc-tag--policy{
+  background:#A4832F;border-color:#A4832F;color:#fff;letter-spacing:.08em;
+}
+.nc-slide h3{
+  font-size:clamp(23px,2.8vw,40px);line-height:1.1;letter-spacing:-.03em;
+  font-weight:800;max-width:22ch;margin:0;
+}
+.nc-meta{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;color:rgba(247,245,241,.68)}
+.nc-index{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--bg-1);border-left:1px solid var(--line);
+}
+.nc-item{
+  flex:1;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;
+  padding:14px 16px;border:0;border-bottom:1px solid var(--line);
+  border-left:3px solid transparent;background:transparent;color:var(--ink);
+  text-align:left;cursor:pointer;transition:background .2s,border-color .2s;
+}
+.nc-item:last-of-type{border-bottom:0}
+.nc-item:hover{background:var(--bg-2)}
+.nc-item.is-active{background:var(--bg-2);border-left-color:var(--accent)}
+.nc-item span{font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.nc-item b{font-size:13.5px;font-weight:600;line-height:1.4}
+.nc-item em{font-style:normal;font-family:var(--font-mono);font-size:8.5px;color:var(--muted)}
+.nc-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--paper-3)}
+.nc-progress i{
+  display:block;height:100%;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;
+}
+.news-cover.is-running .nc-progress i{animation:ncProgress 6s linear forwards}
+.news-cover.is-paused .nc-progress i{animation-play-state:paused}
+@keyframes ncProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nc-dots{display:none;justify-content:center;gap:7px;margin-top:12px}
+.nc-dots button{width:7px;height:7px;border-radius:50%;border:0;background:var(--line-strong);padding:0;cursor:pointer}
+.nc-dots button.is-active{width:20px;border-radius:100px;background:var(--accent)}
+.news-cover + .park-board{padding-top:44px}
+
+@media (max-width:900px){
+  .news-cover-stage{grid-template-columns:1fr}
+  .nc-slides{min-height:0;aspect-ratio:16/11}
+  .nc-index{display:none}
+  .nc-dots{display:flex}
+  .nc-sub{max-width:36ch}
+}
+@media (max-width:560px){
+  .news-cover{padding:calc(var(--nav-h) + 16px) 0 30px}
+  .nc-controls .nc-count{font-size:9.5px}
+  .nc-slide h3{font-size:24px;max-width:18ch}
+  .nc-overlay{padding:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  .nc-slide{transition:none}
+  .news-cover.is-running .nc-progress i{animation:none;transform:scaleX(1)}
 }
 
 /* ---------- 首页 · 园区公共服务信息板（打开即见资讯） ---------- */

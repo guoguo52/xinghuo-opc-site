@@ -22,9 +22,9 @@
   <meta name="twitter:description" content="杭州余杭良渚数字产业园区 OPC 公共服务平台：园区资讯、政策申报、空间入驻、企业服务、人才实训与 AI 内容生产一站式入口。">
   <meta name="twitter:image" content="https://guoguo52.github.io/xinghuo-opc-site/assets/img/cases/case-08.jpg">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preload" as="image" href="assets/img/gen-hero-spark.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/pages.css?v=20261203b">
+  <link rel="preload" as="image" href="assets/img/covers/cover-news-policy.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261203c">
+  <link rel="stylesheet" href="assets/css/pages.css?v=20261203c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,6 +98,86 @@
 </div>
 
 <main id="main">
+
+  <!-- ========== 封面资讯滚屏 ========== -->
+  <section class="news-cover" id="news-cover" aria-label="园区封面资讯">
+    <div class="wrap">
+      <div class="news-cover-head">
+        <div>
+          <p class="nc-kicker">News Cover / 园区封面资讯</p>
+          <h2 class="nc-title">正在发生的园区。</h2>
+          <p class="nc-sub">封面大图与资讯索引同步滚动，重要进展一眼可见。</p>
+        </div>
+        <div class="nc-controls">
+          <span class="nc-count" data-nc-count>01 / 05</span>
+          <button type="button" data-nc-prev aria-label="上一条资讯">←</button>
+          <button type="button" data-nc-next aria-label="下一条资讯">→</button>
+        </div>
+      </div>
+
+      <div class="news-cover-stage" data-news-cover>
+        <div class="nc-slides">
+          <a class="nc-slide is-active nc-slide--policy" href="services.html" data-kind="policy">
+            <img src="assets/img/covers/cover-news-policy.webp" alt="园区政策申报服务窗口" fetchpriority="high" decoding="async">
+            <span class="nc-overlay">
+              <span class="nc-tag nc-tag--policy">政策申报 · 最新</span>
+              <h3>青创政策窗口上线：算力补贴与创业支持，一站式申报</h3>
+              <span class="nc-meta">2026.12.01 · 园区运营中心</span>
+            </span>
+          </a>
+          <a class="nc-slide" href="orders.html">
+            <img src="assets/img/covers/cover-biz-match.webp" alt="园区企业商单对接会" loading="lazy" decoding="async">
+            <span class="nc-overlay">
+              <span class="nc-tag">企业服务</span>
+              <h3>园区商单对接池更新：12 家企业需求开放撮合</h3>
+              <span class="nc-meta">2026.11.26 · OPC 订单中心</span>
+            </span>
+          </a>
+          <a class="nc-slide" href="insights.html?filter=community#news-list">
+            <img src="assets/img/covers/cover-open-day.webp" alt="园区开放日现场" loading="lazy" decoding="async">
+            <span class="nc-overlay">
+              <span class="nc-tag">园区要闻</span>
+              <h3>义乌首个数智化产业园区「示范区及接待中心」正式开放</h3>
+              <span class="nc-meta">2026.05.20 · 义乌产投集团</span>
+            </span>
+          </a>
+          <a class="nc-slide" href="insights.html?filter=community#news-list">
+            <img src="assets/img/covers/cover-gov-partner.webp" alt="政企合作签约现场" loading="lazy" decoding="async">
+            <span class="nc-overlay">
+              <span class="nc-tag">峰会 · 授牌</span>
+              <h3>中国服装产业数智化峰会举办，园区获授「数智化示范基地」</h3>
+              <span class="nc-meta">2026.05.16 · 义乌市经济和信息化局</span>
+            </span>
+          </a>
+          <a class="nc-slide" href="services.html">
+            <img src="assets/img/covers/cover-guide.webp" alt="园区服务窗口" loading="lazy" decoding="async">
+            <span class="nc-overlay">
+              <span class="nc-tag">政企合作</span>
+              <h3>义乌服装产业办事处挂牌，政企服务搬进园区</h3>
+              <span class="nc-meta">2026.05.12 · 大陈镇人民政府</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="nc-index">
+          <button type="button" class="nc-item is-active" data-nc-to="0"><span>01</span><b>青创政策窗口上线</b><em>12.01</em></button>
+          <button type="button" class="nc-item" data-nc-to="1"><span>02</span><b>商单对接池更新</b><em>11.26</em></button>
+          <button type="button" class="nc-item" data-nc-to="2"><span>03</span><b>示范区及接待中心正式开放</b><em>05.20</em></button>
+          <button type="button" class="nc-item" data-nc-to="3"><span>04</span><b>数智化峰会与示范基地授牌</b><em>05.16</em></button>
+          <button type="button" class="nc-item" data-nc-to="4"><span>05</span><b>服装产业办事处挂牌</b><em>05.12</em></button>
+          <div class="nc-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+
+      <div class="nc-dots" role="tablist" aria-label="资讯切换">
+        <button class="is-active" type="button" data-nc-to="0" aria-label="第 1 条"></button>
+        <button type="button" data-nc-to="1" aria-label="第 2 条"></button>
+        <button type="button" data-nc-to="2" aria-label="第 3 条"></button>
+        <button type="button" data-nc-to="3" aria-label="第 4 条"></button>
+        <button type="button" data-nc-to="4" aria-label="第 5 条"></button>
+      </div>
+    </div>
+  </section>
 
   <!-- ========== 园区公共服务信息板：打开即见资讯 ========== -->
   <section class="park-board" id="park-board" aria-label="良渚数字产业园公共服务信息">
@@ -999,6 +1079,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=20261203b" defer></script>
+<script src="assets/js/main.js?v=20261203c" defer></script>
 </body>
 </html>
